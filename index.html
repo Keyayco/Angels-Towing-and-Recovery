@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090D" />
+    <meta
+      name="description"
+      content="Angels Towing and Recovery — 24/7 towing, vehicle recovery, accident recovery and roadside assistance across Durban and surrounding areas."
+    />
+
+    <title>Angels Towing &amp; Recovery — 24/7 Emergency Response</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preload" as="image" href="./assets/hero.jpg" fetchpriority="high" />
+
+    <style>
+      :root{
+        --bg:#08090D;
+        --steel:#2B2F36;
+        --amber:#FF6B00;
+        --red:#D62828;
+        --white:#F7F7F7;
+        --glass:rgba(247,247,247,.06);
+        --glass2:rgba(247,247,247,.1);
+        --stroke:rgba(247,247,247,.12);
+        --shadow: 0 20px 50px rgba(0,0,0,.55);
+        --shadow2: 0 10px 30px rgba(0,0,0,.45);
+        --radius: 22px;
+        --radius2: 14px;
+        --max: 1160px;
+        --ease: cubic-bezier(.2,.9,.2,1);
+        --font-h: "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        --font-b: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:var(--font-b);
+        color:var(--white);
+        background: radial-gradient(1200px 700px at 70% -10%, rgba(255,107,0,.14), transparent 60%),
+                    radial-gradient(900px 550px at 10% 20%, rgba(214,40,40,.10), transparent 55%),
+                    linear-gradient(180deg, #07080c, #07080c 40%, #06070b 100%);
+        overflow-x:hidden;
+      }
+
+      body::before{
+        content:"";
+        position:fixed;
+        inset:-40%;
+        pointer-events:none;
+        background-image:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+        opacity:.30;
+        mix-blend-mode:overlay;
+        transform:translate3d(0,0,0);
+        animation:grain 9s steps(6) infinite;
+      }
+      @keyframes grain{
+        0%{transform:translate3d(-2%, -2%, 0)}
+        20%{transform:translate3d(-4%, 3%, 0)}
+        40%{transform:translate3d(3%, -4%, 0)}
+        60%{transform:translate3d(5%, 2%, 0)}
+        80%{transform:translate3d(-1%, 5%, 0)}
+        100%{transform:translate3d(-2%, -2%, 0)}
+      }
+
+      .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+      .skip{
+        position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden;
+      }
+      .skip:focus{
+        left:14px; top:14px; width:auto; height:auto;
+        padding:10px 12px; z-index:9999;
+        background:rgba(0,0,0,.8);
+        border:1px solid rgba(247,247,247,.2);
+        border-radius:10px;
+      }
+
+      [data-glass]{
+        background: linear-gradient(180deg, rgba(247,247,247,.08), rgba(247,247,247,.04));
+        border: 1px solid var(--stroke);
+        box-shadow: var(--shadow2);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .site-header{
+        position:fixed;
+        top:0; left:0; right:0;
+        z-index:60;
+        border-bottom:1px solid rgba(247,247,247,.08);
+      }
+      .header-inner{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:16px;
+        padding:12px 0;
+      }
+      .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--white)}
+      .brand-mark{
+        width:40px; height:40px; border-radius:12px;
+        background:
+          radial-gradient(12px 12px at 30% 30%, rgba(255,107,0,.95), rgba(255,107,0,.0) 60%),
+          radial-gradient(22px 18px at 70% 40%, rgba(214,40,40,.35), transparent 70%),
+          linear-gradient(180deg, rgba(247,247,247,.14), rgba(247,247,247,.02));
+        border:1px solid rgba(247,247,247,.16);
+        box-shadow: 0 0 0 1px rgba(0,0,0,.35) inset, 0 16px 40px rgba(0,0,0,.55);
+        position:relative;
+        overflow:hidden;
+      }
+      .brand-mark::after{
+        content:"";
+        position:absolute; inset:-40%;
+        background: linear-gradient(110deg, transparent 35%, rgba(255,107,0,.35) 45%, transparent 55%);
+        transform: translateX(-35%) rotate(12deg);
+        animation:sweep 2.8s var(--ease) infinite;
+        opacity:.7;
+      }
+      @keyframes sweep{0%{transform:translateX(-45%) rotate(12deg)} 60%{transform:translateX(45%) rotate(12deg)} 100%{transform:translateX(45%) rotate(12deg)}}
+      .brand-text{display:flex; flex-direction:column; line-height:1}
+      .brand-name{
+        font-family:var(--font-h);
+        font-weight:700;
+        letter-spacing:.02em;
+      }
+      .brand-sub{
+        font-size:12px;
+        opacity:.78;
+      }
+
+      .nav{
+        display:none;
+        gap:18px;
+      }
+      .nav a{
+        color:rgba(247,247,247,.78);
+        text-decoration:none;
+        font-weight:500;
+        font-size:14px;
+        position:relative;
+      }
+      .nav a::after{
+        content:"";
+        position:absolute;
+        left:0; right:0; bottom:-8px;
+        height:2px;
+        background:linear-gradient(90deg, transparent, rgba(255,107,0,.9), transparent);
+        transform:scaleX(0);
+        transform-origin:left;
+        transition: transform .45s var(--ease);
+        opacity:.9;
+      }
+      .nav a:hover::after{transform:scaleX(1)}
+
+      .header-cta{display:flex; align-items:center; gap:10px}
+      .chip{
+        display:none;
+        gap:8px;
+        align-items:center;
+        padding:10px 12px;
+        border-radius:999px;
+        text-decoration:none;
+        color:rgba(247,247,247,.86);
+        background:rgba(247,247,247,.05);
+        border:1px solid rgba(247,247,247,.12);
+      }
+      .dot{
+        width:8px; height:8px; border-radius:99px;
+        background:var(--amber);
+        box-shadow:0 0 0 6px rgba(255,107,0,.14), 0 0 22px rgba(255,107,0,.65);
+      }
+
+      .btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:10px;
+        text-decoration:none;
+        border-radius:999px;
+        padding:14px 18px;
+        font-weight:650;
+        letter-spacing:.01em;
+        border:1px solid rgba(247,247,247,.12);
+        position:relative;
+        overflow:hidden;
+        transform:translateZ(0);
+        transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+      }
+      .btn--sm{padding:10px 12px; font-size:14px}
+      .btn--lg{padding:16px 20px}
+      .btn--amber{
+        color:#0b0d12;
+        background:
+          radial-gradient(120px 60px at 30% 20%, rgba(247,247,247,.55), transparent 60%),
+          linear-gradient(180deg, rgba(255,107,0,1), rgba(255,107,0,.86));
+        border-color:rgba(255,107,0,.55);
+        box-shadow:
+          0 18px 50px rgba(255,107,0,.20),
+          0 0 0 1px rgba(0,0,0,.35) inset;
+      }
+      .btn--ghost{
+        color:var(--white);
+        background:rgba(247,247,247,.05);
+        border-color:rgba(247,247,247,.14);
+        box-shadow: 0 18px 55px rgba(0,0,0,.35);
+      }
+      .btn:hover{
+        transform: translateY(-1px);
+        box-shadow: 0 18px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,107,0,.12) inset;
+        border-color: rgba(255,107,0,.45);
+      }
+      .btn:active{transform: translateY(0px) scale(.99)}
+      .btn-ico{filter: drop-shadow(0 12px 22px rgba(0,0,0,.35))}
+      .btn-glow{
+        position:absolute; inset:-60%;
+        background: radial-gradient(circle at 30% 40%, rgba(255,107,0,.38), transparent 55%);
+        opacity:.0;
+        transition: opacity .45s var(--ease);
+      }
+      .btn:hover .btn-glow{opacity:1}
+      .btn--ghost .btn-glow{background: radial-gradient(circle at 30% 40%, rgba(247,247,247,.22), transparent 55%)}
+
+      .accent{
+        background: linear-gradient(90deg, rgba(255,107,0,1), rgba(247,247,247,.88), rgba(214,40,40,.9));
+        -webkit-background-clip:text;
+        background-clip:text;
+        color:transparent;
+      }
+      .muted{color:rgba(247,247,247,.72)}
+      .lead{font-size:clamp(16px, 2.1vw, 18px); line-height:1.6; max-width:68ch; color:rgba(247,247,247,.86)}
+
+      .h1,.h2{font-family:var(--font-h); line-height:1.0; margin:0}
+      .h1{
+        font-size: clamp(40px, 6vw, 78px);
+        letter-spacing:-0.02em;
+      }
+      .h2{
+        font-size: clamp(28px, 3.2vw, 44px);
+        letter-spacing:-0.02em;
+      }
+      .section-head{display:grid; gap:12px; margin-bottom:22px}
+      .section-head p{margin:0}
+
+      .hero{
+        position:relative;
+        min-height: 100svh;
+        display:flex;
+        align-items:center;
+        padding: 92px 0 48px;
+      }
+      .hero-media{
+        position:absolute; inset:0;
+        z-index:-1;
+        overflow:hidden;
+      }
+      .hero-media img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        transform: scale(1.06);
+        filter: saturate(1.05) contrast(1.08) brightness(.75);
+      }
+      .hero-vignette{
+        position:absolute; inset:0;
+        background:
+          radial-gradient(1100px 650px at 70% 30%, rgba(255,107,0,.12), transparent 55%),
+          radial-gradient(900px 700px at 30% 65%, rgba(214,40,40,.10), transparent 60%),
+          radial-gradient(1200px 900px at 50% 50%, transparent 40%, rgba(0,0,0,.75) 75%),
+          linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.80));
+        mix-blend-mode:multiply;
+      }
+      .hero-glow{
+        position:absolute; inset:-40%;
+        background:
+          radial-gradient(circle at 55% 50%, rgba(255,107,0,.18), transparent 55%),
+          radial-gradient(circle at 35% 70%, rgba(214,40,40,.10), transparent 60%);
+        filter: blur(10px);
+        opacity:.9;
+      }
+      .hero-gps{
+        position:absolute; inset:0;
+        background-image:
+          linear-gradient(to right, rgba(247,247,247,.08) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(247,247,247,.06) 1px, transparent 1px);
+        background-size: 62px 62px;
+        opacity:.10;
+        mask-image: radial-gradient(700px 420px at 48% 58%, rgba(0,0,0,1), transparent 70%);
+        pointer-events:none;
+      }
+      .hero-gps::after{
+        content:"";
+        position:absolute; inset:0;
+        background: linear-gradient(120deg, transparent 35%, rgba(255,107,0,.25) 45%, transparent 55%);
+        opacity:.18;
+        transform: translateX(-40%) rotate(0.5deg);
+        animation: gpsSweep 6s var(--ease) infinite;
+      }
+      @keyframes gpsSweep{0%{transform:translateX(-55%) rotate(.5deg)} 55%{transform:translateX(55%) rotate(.5deg)} 100%{transform:translateX(55%) rotate(.5deg)}}
+      .rain{
+        position:absolute; inset:0;
+        width:100%;
+        height:100%;
+        opacity:.55;
+        pointer-events:none;
+        mix-blend-mode:screen;
+      }
+
+      .hero-content{display:grid; gap:18px}
+      .kicker{
+        display:inline-flex;
+        align-items:center;
+        gap:10px;
+        width:fit-content;
+        padding:10px 12px;
+        border-radius:999px;
+        background:rgba(247,247,247,.05);
+        border:1px solid rgba(247,247,247,.12);
+        color:rgba(247,247,247,.82);
+        font-size:14px;
+      }
+      .pulse{
+        width:10px; height:10px; border-radius:99px;
+        background:var(--amber);
+        box-shadow: 0 0 0 0 rgba(255,107,0,.35);
+        animation:pulse 1.6s ease-out infinite;
+      }
+      @keyframes pulse{
+        0%{box-shadow:0 0 0 0 rgba(255,107,0,.35)}
+        60%{box-shadow:0 0 0 18px rgba(255,107,0,0)}
+        100%{box-shadow:0 0 0 18px rgba(255,107,0,0)}
+      }
+      .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:4px}
+      .hero-meta{display:grid; gap:12px; margin-top:18px}
+      .meta-card{border-radius:var(--radius2); padding:14px 14px}
+      .meta-label{font-size:12px; letter-spacing:.12em; opacity:.62}
+      .meta-value{margin-top:6px; font-weight:650; text-decoration:none; color:rgba(247,247,247,.92)}
+      .status-live{
+        display:inline-block; width:10px; height:10px; border-radius:99px; margin-right:8px;
+        background:var(--amber);
+        box-shadow:0 0 0 6px rgba(255,107,0,.14), 0 0 22px rgba(255,107,0,.65);
+      }
+
+      .hero-scroll{
+        position:absolute;
+        left:50%;
+        bottom:18px;
+        transform:translateX(-50%);
+        display:flex;
+        align-items:center;
+        gap:10px;
+        opacity:.8;
+      }
+      .scroll-ind{
+        width:26px; height:44px;
+        border-radius:999px;
+        border:1px solid rgba(247,247,247,.18);
+        background: rgba(0,0,0,.15);
+        display:flex; align-items:flex-start; justify-content:center;
+        padding-top:8px;
+      }
+      .scroll-line{
+        width:2px; height:12px; border-radius:99px;
+        background: linear-gradient(180deg, rgba(247,247,247,.8), rgba(255,107,0,.9));
+        animation:scrollLine 1.25s ease-in-out infinite;
+      }
+      @keyframes scrollLine{
+        0%{transform:translateY(0); opacity:.7}
+        70%{transform:translateY(12px); opacity:.1}
+        100%{transform:translateY(12px); opacity:.1}
+      }
+      .scroll-text{font-size:12px; letter-spacing:.22em; opacity:.62; text-transform:uppercase}
+
+      section{position:relative}
+      .stats,.services,.story,.coverage,.trust{padding: 84px 0}
+      .stats{padding-top:64px}
+      .cta{padding:84px 0 0}
+
+      .stats-grid{display:grid; grid-template-columns:1fr; gap:12px}
+      .stat{
+        border-radius:var(--radius);
+        padding:18px 16px;
+        position:relative;
+        overflow:hidden;
+      }
+      .stat::before{
+        content:"";
+        position:absolute; inset:-40%;
+        background: radial-gradient(circle at 30% 40%, rgba(255,107,0,.18), transparent 55%);
+        opacity:.45;
+      }
+      .stat--hot::before{background: radial-gradient(circle at 30% 40%, rgba(214,40,40,.24), transparent 55%); opacity:.55}
+      .stat-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+      .stat-icon{opacity:.9}
+      .stat-label{font-size:12px; letter-spacing:.16em; text-transform:uppercase; opacity:.65}
+      .stat-value{
+        font-family:var(--font-h);
+        font-weight:700;
+        font-size:clamp(34px, 5vw, 54px);
+        margin-top:10px;
+        position:relative;
+      }
+      .stat-foot{margin-top:8px; color:rgba(247,247,247,.72)}
+
+      .service-grid{display:grid; grid-template-columns:1fr; gap:12px}
+      .service-card{
+        border-radius:var(--radius);
+        padding:18px 16px;
+        position:relative;
+        overflow:hidden;
+        transition: transform .5s var(--ease), border-color .5s var(--ease);
+      }
+      .service-card::after{
+        content:"";
+        position:absolute; inset:-70%;
+        background: linear-gradient(110deg, transparent 42%, rgba(255,107,0,.18) 50%, transparent 58%);
+        transform: translateX(-40%) rotate(12deg);
+        opacity:0;
+        transition: opacity .6s var(--ease);
+      }
+      .service-card:hover{transform: translateY(-4px); border-color: rgba(255,107,0,.42)}
+      .service-card:hover::after{opacity:1}
+      .service-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+      .service-card h3{margin:0; font-family:var(--font-h); letter-spacing:-0.01em}
+      .service-card p{margin:10px 0 0; color:rgba(247,247,247,.80); line-height:1.6}
+      .service-card ul{margin:12px 0 0; padding:0 0 0 18px; color:rgba(247,247,247,.72); display:grid; gap:6px}
+      .badge{
+        font-size:12px;
+        letter-spacing:.12em;
+        text-transform:uppercase;
+        padding:8px 10px;
+        border-radius:999px;
+        background: rgba(247,247,247,.06);
+        border: 1px solid rgba(247,247,247,.14);
+        color:rgba(247,247,247,.82);
+      }
+      .badge--red{background: rgba(214,40,40,.12); border-color: rgba(214,40,40,.34)}
+
+      .story{padding-bottom:96px}
+      .story-grid{display:grid; grid-template-columns:1fr; gap:18px; align-items:start}
+      .story-points{display:grid; gap:12px; margin-top:16px}
+      .point{padding:14px 14px; border-radius:var(--radius2)}
+      .point-title{font-family:var(--font-h); font-weight:700; letter-spacing:-.01em}
+      .point-text{margin-top:6px; color:rgba(247,247,247,.76); line-height:1.6}
+
+      .story-panel{border-radius:var(--radius); position:relative; min-height:360px; overflow:hidden}
+      .hud{border-radius:var(--radius); padding:18px; height:100%; position:relative}
+      .hud::before{
+        content:"";
+        position:absolute; inset:0;
+        background:
+          radial-gradient(500px 240px at 70% 35%, rgba(255,107,0,.20), transparent 55%),
+          radial-gradient(620px 420px at 30% 80%, rgba(214,40,40,.12), transparent 60%);
+        opacity:.9;
+        pointer-events:none;
+      }
+      .hud-top{display:flex; align-items:center; justify-content:space-between; position:relative}
+      .hud-title{font-size:12px; letter-spacing:.22em; opacity:.7}
+      .hud-chip{
+        font-size:12px;
+        padding:8px 10px;
+        border-radius:999px;
+        border:1px solid rgba(255,107,0,.28);
+        background: rgba(255,107,0,.08);
+        display:flex; align-items:center; gap:8px;
+      }
+      .hud-lines{margin-top:18px; display:grid; gap:10px; position:relative}
+      .hud-line{
+        display:flex; justify-content:space-between; gap:18px;
+        padding:12px 12px;
+        border-radius:14px;
+        border:1px solid rgba(247,247,247,.10);
+        background: rgba(0,0,0,.18);
+      }
+      .hud-line .k{letter-spacing:.16em; text-transform:uppercase; font-size:12px; opacity:.62}
+      .hud-line .v{font-weight:650; color:rgba(247,247,247,.9)}
+      .hud-bar{margin-top:18px; display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; position:relative}
+      .hud-bar span{
+        height:10px;
+        border-radius:999px;
+        background: linear-gradient(90deg, rgba(255,107,0,.8), rgba(247,247,247,.25));
+        opacity:.75;
+        animation:barPulse 1.9s ease-in-out infinite;
+      }
+      .hud-bar span:nth-child(2){animation-delay:.1s}
+      .hud-bar span:nth-child(3){animation-delay:.2s}
+      .hud-bar span:nth-child(4){animation-delay:.3s}
+      .hud-bar span:nth-child(5){animation-delay:.4s}
+      @keyframes barPulse{0%,100%{transform:scaleX(.92); opacity:.55} 50%{transform:scaleX(1); opacity:.9}}
+      .panel-glow{
+        position:absolute; inset:-60%;
+        background: radial-gradient(circle at 60% 40%, rgba(255,107,0,.24), transparent 50%);
+        filter: blur(30px);
+        opacity:.7;
+        pointer-events:none;
+      }
+
+      .map-shell{border-radius:var(--radius); overflow:hidden}
+      .map-ui{padding:14px; border-bottom:1px solid rgba(247,247,247,.08); background: rgba(0,0,0,.14)}
+      .map-ui-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+      .map-pill{
+        display:flex; align-items:center; gap:10px;
+        padding:10px 12px;
+        border-radius:999px;
+        border:1px solid rgba(247,247,247,.12);
+        background: rgba(247,247,247,.05);
+        color: rgba(247,247,247,.82);
+        font-size:12px;
+        letter-spacing:.12em;
+        text-transform:uppercase;
+      }
+      .pill-dot{
+        width:10px; height:10px; border-radius:99px;
+        background: var(--amber);
+        box-shadow: 0 0 0 8px rgba(255,107,0,.12), 0 0 24px rgba(255,107,0,.55);
+      }
+      .map-pill--ghost{background: rgba(0,0,0,.16); border-color: rgba(247,247,247,.10)}
+      .map-btn{
+        appearance:none;
+        border:1px solid rgba(247,247,247,.14);
+        background: rgba(0,0,0,.20);
+        color: rgba(247,247,247,.86);
+        padding:10px 12px;
+        border-radius: 999px;
+        font-weight:650;
+        cursor:pointer;
+        transition: border-color .4s var(--ease), background .4s var(--ease), transform .4s var(--ease);
+      }
+      .map-btn:hover{border-color: rgba(255,107,0,.42); background: rgba(255,107,0,.08)}
+      .map-btn.is-active{border-color: rgba(255,107,0,.55); background: rgba(255,107,0,.12)}
+      .map{
+        position:relative;
+        height: clamp(320px, 46vw, 480px);
+        background:
+          radial-gradient(900px 500px at 70% 60%, rgba(255,107,0,.12), transparent 60%),
+          radial-gradient(700px 420px at 20% 30%, rgba(214,40,40,.08), transparent 55%),
+          linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.32));
+      }
+      .map-svg{width:100%; height:100%}
+      .routes .route{opacity:.0; stroke-dasharray: 12 12}
+      .routes .route.is-on{opacity:1}
+      .map-sheen{
+        position:absolute; inset:-60%;
+        background: linear-gradient(110deg, transparent 40%, rgba(247,247,247,.10) 50%, transparent 60%);
+        transform: translateX(-55%) rotate(10deg);
+        opacity:.7;
+        animation: sheen 7s var(--ease) infinite;
+        pointer-events:none;
+        mix-blend-mode:overlay;
+      }
+      @keyframes sheen{0%{transform:translateX(-55%) rotate(10deg)} 60%{transform:translateX(55%) rotate(10deg)} 100%{transform:translateX(55%) rotate(10deg)}}
+      .map-foot{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:14px;
+        flex-wrap:wrap;
+        padding:14px;
+        border-top:1px solid rgba(247,247,247,.08);
+        background: rgba(0,0,0,.14);
+      }
+      .map-foot-left{display:flex; gap:14px; flex-wrap:wrap}
+      .mini{min-width: 220px}
+      .mini-k{font-size:12px; letter-spacing:.16em; text-transform:uppercase; opacity:.62}
+      .mini-v{margin-top:6px; font-weight:650; color:rgba(247,247,247,.86)}
+
+      .trust-grid{display:grid; grid-template-columns:1fr; gap:12px}
+      .quote{border-radius:var(--radius); padding:18px 16px; position:relative; overflow:hidden}
+      .quote::before{
+        content:"";
+        position:absolute; inset:-50%;
+        background: radial-gradient(circle at 20% 30%, rgba(247,247,247,.15), transparent 55%);
+        opacity:.35;
+      }
+      .quote--hot::before{background: radial-gradient(circle at 20% 30%, rgba(214,40,40,.18), transparent 55%); opacity:.55}
+      .quote p{margin:0; font-size:16px; line-height:1.7; color:rgba(247,247,247,.86); position:relative}
+      .quote-foot{margin-top:14px; display:flex; justify-content:space-between; gap:12px; position:relative}
+      .q-name{font-weight:700}
+      .q-role{opacity:.68}
+
+      .cta-inner{display:grid; grid-template-columns:1fr; gap:16px; align-items:stretch; padding-bottom:44px}
+      .cta-details{margin-top:18px; border-radius:var(--radius); padding:16px; display:grid; gap:12px}
+      .detail .d-k{font-size:12px; letter-spacing:.16em; text-transform:uppercase; opacity:.62}
+      .detail .d-v{margin-top:6px; color:rgba(247,247,247,.86); line-height:1.6}
+
+      .cta-panel{border-radius:var(--radius); padding:18px; position:relative; overflow:hidden}
+      .cta-panel::before{
+        content:"";
+        position:absolute; inset:-40%;
+        background:
+          radial-gradient(circle at 35% 45%, rgba(255,107,0,.18), transparent 55%),
+          radial-gradient(circle at 75% 70%, rgba(214,40,40,.14), transparent 60%);
+        filter: blur(8px);
+        opacity:.9;
+      }
+      .cta-panel-top{display:flex; justify-content:space-between; align-items:center; position:relative}
+      .panel-title{font-size:12px; letter-spacing:.22em; opacity:.7}
+      .panel-sig{
+        display:flex; align-items:center; gap:10px;
+        font-size:12px;
+        padding:8px 10px;
+        border-radius:999px;
+        border:1px solid rgba(255,107,0,.28);
+        background: rgba(255,107,0,.08);
+      }
+      .sig-dot{
+        width:10px; height:10px; border-radius:99px;
+        background: var(--amber);
+        box-shadow: 0 0 0 8px rgba(255,107,0,.12), 0 0 24px rgba(255,107,0,.55);
+      }
+      .panel-body{margin-top:14px; display:grid; gap:10px; position:relative}
+      .panel-row{
+        display:flex;
+        justify-content:space-between;
+        padding:12px 12px;
+        border-radius:14px;
+        border:1px solid rgba(247,247,247,.10);
+        background: rgba(0,0,0,.18);
+      }
+      .panel-row .k{font-size:12px; letter-spacing:.16em; text-transform:uppercase; opacity:.62}
+      .panel-row .v{font-weight:700; color:rgba(247,247,247,.9)}
+      .panel-sweep{
+        position:absolute; inset:-70%;
+        background: linear-gradient(110deg, transparent 42%, rgba(255,107,0,.22) 50%, transparent 58%);
+        transform: translateX(-55%) rotate(12deg);
+        animation:panelSweep 4.6s var(--ease) infinite;
+        opacity:.6;
+        pointer-events:none;
+      }
+      @keyframes panelSweep{0%{transform:translateX(-55%) rotate(12deg)} 60%{transform:translateX(55%) rotate(12deg)} 100%{transform:translateX(55%) rotate(12deg)}}
+
+      .footer{border-top:1px solid rgba(247,247,247,.08); padding:18px 0 88px; background: rgba(0,0,0,.25)}
+      .footer-inner{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+      .foot-brand{font-family:var(--font-h); font-weight:750}
+      .foot-muted{opacity:.68; margin-top:6px}
+      .foot-right{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+      .foot-right a{color:rgba(247,247,247,.86); text-decoration:none}
+      .sep{opacity:.35}
+
+      .sticky-actions{
+        position:fixed;
+        left:14px; right:14px;
+        bottom:14px;
+        z-index:80;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+        pointer-events:none;
+      }
+      .sticky-btn{
+        pointer-events:auto;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        height:54px;
+        border-radius:999px;
+        text-decoration:none;
+        font-weight:800;
+        letter-spacing:.02em;
+        border:1px solid rgba(247,247,247,.12);
+        background: rgba(0,0,0,.28);
+        color:rgba(247,247,247,.92);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .sticky-btn--call{
+        background:
+          radial-gradient(120px 60px at 30% 20%, rgba(247,247,247,.55), transparent 60%),
+          linear-gradient(180deg, rgba(255,107,0,1), rgba(255,107,0,.86));
+        color:#0b0d12;
+        border-color: rgba(255,107,0,.55);
+      }
+      .sticky-btn--wa{border-color: rgba(247,247,247,.14)}
+
+      [data-reveal]{will-change: transform, opacity, filter}
+      .magnetic{will-change:transform}
+
+      @media (min-width: 860px){
+        .nav{display:flex}
+        .chip{display:inline-flex}
+        .hero-meta{grid-template-columns: repeat(3, minmax(0,1fr))}
+        .stats-grid{grid-template-columns: repeat(4, minmax(0,1fr))}
+        .service-grid{grid-template-columns: repeat(3, minmax(0,1fr))}
+        .trust-grid{grid-template-columns: repeat(3, minmax(0,1fr))}
+        .story-grid{grid-template-columns: 1.1fr .9fr}
+        .cta-inner{grid-template-columns: 1.2fr .8fr}
+        .sticky-actions{display:none}
+      }
+
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        *{animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration:0.001ms !important}
+        body::before{animation:none}
+        .hero-media img{transform:none}
+        .map-sheen,.panel-sweep,.brand-mark::after,.hero-gps::after{animation:none}
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header" data-glass>
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Angels Towing and Recovery">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-name">Angels</span>
+            <span class="brand-sub">Towing &amp; Recovery</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#story">Story</a>
+          <a href="#coverage">Coverage</a>
+          <a href="#trust">Trust</a>
+        </nav>
+
+        <div class="header-cta">
+          <a class="chip" href="tel:0629697003" aria-label="Call Angels Towing and Recovery now">
+            <span class="dot"></span> 24/7 Emergency
+          </a>
+          <a class="btn btn--sm btn--amber magnetic" href="tel:0629697003">Call Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero" aria-label="Emergency towing hero">
+        <div class="hero-media" aria-hidden="true">
+          <img src="./assets/hero.jpg" alt="" loading="eager" decoding="async" fetchpriority="high" />
+          <div class="hero-vignette"></div>
+          <div class="hero-glow"></div>
+          <div class="hero-gps"></div>
+          <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="wrap hero-content">
+          <div class="kicker" data-reveal>
+            <span class="pulse"></span> Phoenix, Durban • Dispatch in minutes • Live route tracking
+          </div>
+
+          <h1 class="h1" data-reveal>
+            24/7 Towing &amp; Recovery<br />
+            <span class="accent">When Seconds Matter.</span>
+          </h1>
+
+          <p class="lead" data-reveal>
+            Fast roadside assistance, vehicle recovery, and emergency towing across Durban and surrounding
+            areas.
+          </p>
+
+          <div class="hero-actions" data-reveal>
+            <a class="btn btn--amber magnetic" href="tel:0629697003">
+              <span class="btn-ico" aria-hidden="true">📞</span>
+              Call Now
+              <span class="btn-glow" aria-hidden="true"></span>
+            </a>
+            <a class="btn btn--ghost magnetic" href="#request">
+              Request Immediate Assistance
+              <span class="btn-glow" aria-hidden="true"></span>
+            </a>
+          </div>
+
+          <div class="hero-meta" data-reveal>
+            <div class="meta-card" data-glass>
+              <div class="meta-label">Direct Line</div>
+              <a class="meta-value" href="tel:0629697003">062 969 7003</a>
+            </div>
+            <div class="meta-card" data-glass>
+              <div class="meta-label">Base</div>
+              <div class="meta-value">48 Rainpath Pl, Rainham, Phoenix</div>
+            </div>
+            <div class="meta-card" data-glass>
+              <div class="meta-label">Status</div>
+              <div class="meta-value"><span class="status-live" aria-hidden="true"></span> Always On</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll" aria-hidden="true">
+          <div class="scroll-ind"><span class="scroll-line"></span></div>
+          <span class="scroll-text">Scroll</span>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <h2 class="h2">Emergency response <span class="accent">built like a control room</span>.</h2>
+            <p class="muted">Precision dispatch, clean recovery, and calm execution — even when the road isn’t.</p>
+          </div>
+
+          <div class="stats-grid" data-reveal>
+            <article class="stat" data-glass>
+              <div class="stat-top"><span class="stat-icon" aria-hidden="true">⏱</span><span class="stat-label">Average Dispatch</span></div>
+              <div class="stat-value"><span data-count="12" data-suffix=" min">0</span></div>
+              <div class="stat-foot">Fast routing + live coordination.</div>
+            </article>
+
+            <article class="stat" data-glass>
+              <div class="stat-top"><span class="stat-icon" aria-hidden="true">🛰</span><span class="stat-label">Coverage Radius</span></div>
+              <div class="stat-value"><span data-count="120" data-suffix=" km">0</span></div>
+              <div class="stat-foot">Durban + surrounding routes.</div>
+            </article>
+
+            <article class="stat" data-glass>
+              <div class="stat-top"><span class="stat-icon" aria-hidden="true">🛻</span><span class="stat-label">Recovery Ready</span></div>
+              <div class="stat-value"><span data-count="24" data-suffix="/7">0</span></div>
+              <div class="stat-foot">Day, night, storms, weekends.</div>
+            </article>
+
+            <article class="stat stat--hot" data-glass>
+              <div class="stat-top"><span class="stat-icon" aria-hidden="true">⚠</span><span class="stat-label">Accident Response</span></div>
+              <div class="stat-value"><span data-count="1" data-prefix="&lt;" data-suffix=" hr">0</span></div>
+              <div class="stat-foot">Secure recovery under pressure.</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="services">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <h2 class="h2">Premium towing services. <span class="accent">No shortcuts.</span></h2>
+            <p class="muted">From incident scenes to long-distance transport — we move with controlled urgency.</p>
+          </div>
+
+          <div class="service-grid" data-reveal>
+            <article class="service-card" data-glass>
+              <div class="service-top"><h3>Accident Recovery</h3><span class="badge badge--red">Emergency</span></div>
+              <p>Scene-secure recovery with careful loading, damage control and fast clearance.</p>
+              <ul><li>Night &amp; rain response</li><li>Insurance-friendly documentation</li><li>Controlled extraction</li></ul>
+            </article>
+            <article class="service-card" data-glass>
+              <div class="service-top"><h3>Breakdown Towing</h3><span class="badge">Priority</span></div>
+              <p>Quick dispatch when your vehicle won’t. Safe tow to home, workshop or dealership.</p>
+              <ul><li>Rapid on-road support</li><li>Safe hook-up protocol</li><li>Clean handover</li></ul>
+            </article>
+            <article class="service-card" data-glass>
+              <div class="service-top"><h3>Flatbed Towing</h3><span class="badge">Premium</span></div>
+              <p>Low-risk transport for performance cars, lowered vehicles and non-runners.</p>
+              <ul><li>Full-lift loading</li><li>Soft-strap securement</li><li>Damage-minimizing angles</li></ul>
+            </article>
+            <article class="service-card" data-glass>
+              <div class="service-top"><h3>Vehicle Recovery</h3><span class="badge">Specialist</span></div>
+              <p>Stuck, off-road, flooded, or immobile — we recover with strategy and control.</p>
+              <ul><li>Winch &amp; assist methods</li><li>Terrain-aware approach</li><li>Safety-first extraction</li></ul>
+            </article>
+            <article class="service-card" data-glass>
+              <div class="service-top"><h3>Long Distance Towing</h3><span class="badge">Logistics</span></div>
+              <p>Planned transport with route staging, timing and secure handover protocols.</p>
+              <ul><li>Route planning</li><li>Scheduled updates</li><li>Secure delivery</li></ul>
+            </article>
+            <article class="service-card" data-glass>
+              <div class="service-top"><h3>Roadside Assistance</h3><span class="badge">24/7</span></div>
+              <p>When possible, we solve it roadside — jump starts, safety checks, and support.</p>
+              <ul><li>Battery assistance</li><li>Safety assessments</li><li>Escalate to tow if needed</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="story" class="story">
+        <div class="wrap story-grid">
+          <div class="story-copy" data-reveal>
+            <h2 class="h2">We move what others can’t.</h2>
+            <p class="lead">Accidents. Breakdowns. High-risk recoveries. We arrive with the equipment, the calm, and the protocol to get you out — safely.</p>
+            <div class="story-points">
+              <div class="point" data-glass><div class="point-title">Control</div><div class="point-text">Secure loading. Safety checks. Zero drama.</div></div>
+              <div class="point" data-glass><div class="point-title">Coordination</div><div class="point-text">GPS routing, live updates, and time-critical dispatch.</div></div>
+              <div class="point" data-glass><div class="point-title">Confidence</div><div class="point-text">Professional handling under pressure — night or storm.</div></div>
+            </div>
+          </div>
+          <div class="story-panel" data-reveal>
+            <div class="hud" data-glass aria-label="Dispatch HUD (decorative)">
+              <div class="hud-top"><span class="hud-title">DISPATCH HUD</span><span class="hud-chip"><span class="dot"></span> LIVE</span></div>
+              <div class="hud-lines">
+                <div class="hud-line"><span class="k">Unit</span><span class="v">AT-07 • Flatbed</span></div>
+                <div class="hud-line"><span class="k">ETA</span><span class="v">00:11</span></div>
+                <div class="hud-line"><span class="k">Weather</span><span class="v">Rain • Low visibility</span></div>
+                <div class="hud-line"><span class="k">Protocol</span><span class="v">Secure Load • Fast Clear</span></div>
+              </div>
+              <div class="hud-bar"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="panel-glow" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="coverage" class="coverage" aria-label="Durban coverage map">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <h2 class="h2">Durban coverage. <span class="accent">Route-animated.</span></h2>
+            <p class="muted">Based in Phoenix, Durban — we cover key corridors and surrounding areas with live coordination.</p>
+          </div>
+
+          <div class="map-shell" data-glass data-reveal>
+            <div class="map-ui">
+              <div class="map-ui-row">
+                <div class="map-pill"><span class="pill-dot"></span> Live Route Overlay</div>
+                <div class="map-pill map-pill--ghost">Phoenix Base • Dispatch Ready</div>
+              </div>
+              <div class="map-ui-row">
+                <button class="map-btn magnetic" type="button" data-route="city">City Run</button>
+                <button class="map-btn magnetic" type="button" data-route="n2">N2 Corridor</button>
+                <button class="map-btn magnetic" type="button" data-route="west">West Route</button>
+              </div>
+            </div>
+
+            <div class="map" role="img" aria-label="Stylized Durban map with animated route lines">
+              <svg viewBox="0 0 1200 560" class="map-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="route" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.95" />
+                    <stop offset="55%" stop-color="#F7F7F7" stop-opacity="0.6" />
+                    <stop offset="100%" stop-color="#D62828" stop-opacity="0.8" />
+                  </linearGradient>
+                  <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="6" result="blur" />
+                    <feColorMatrix type="matrix" values="1 0 0 0 0  0 0.75 0 0 0  0 0 0.35 0 0  0 0 0 1 0" />
+                    <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+                    <path d="M 42 0 L 0 0 0 42" fill="none" stroke="#2B2F36" stroke-width="1" opacity="0.55" />
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="1200" height="560" fill="url(#grid)" opacity="0.6" />
+                <path d="M60,420 C190,260 340,240 460,310 C590,385 700,390 820,320 C955,242 1080,250 1140,180" fill="none" stroke="#2B2F36" stroke-width="2" opacity="0.75" />
+                <path d="M80,140 C240,160 360,220 470,220 C620,220 720,160 880,160 C1020,160 1100,220 1140,300" fill="none" stroke="#2B2F36" stroke-width="2" opacity="0.6" />
+                <g class="routes" filter="url(#softGlow)">
+                  <path class="route route--city" d="M220,320 C320,290 405,300 520,330 C635,360 700,340 780,300 C860,260 940,250 1020,260" fill="none" stroke="url(#route)" stroke-width="5" stroke-linecap="round" />
+                  <path class="route route--n2" d="M250,370 C370,420 520,430 650,410 C770,390 860,340 940,280 C1030,210 1090,180 1140,160" fill="none" stroke="url(#route)" stroke-width="5" stroke-linecap="round" />
+                  <path class="route route--west" d="M260,300 C200,260 170,220 160,180 C150,140 160,120 200,100 C280,60 390,80 520,140" fill="none" stroke="url(#route)" stroke-width="5" stroke-linecap="round" />
+                </g>
+                <g class="nodes">
+                  <circle cx="230" cy="330" r="9" fill="#FF6B00" />
+                  <circle cx="230" cy="330" r="18" fill="none" stroke="#FF6B00" opacity="0.35" />
+                  <text x="255" y="336" fill="#F7F7F7" font-size="18" opacity="0.9">Phoenix Base</text>
+                  <circle cx="1020" cy="260" r="7" fill="#F7F7F7" opacity="0.9" />
+                  <text x="1042" y="266" fill="#F7F7F7" font-size="16" opacity="0.78">Central Durban</text>
+                  <circle cx="1140" cy="160" r="7" fill="#D62828" opacity="0.9" />
+                  <text x="1010" y="150" fill="#F7F7F7" font-size="16" opacity="0.78">N2 Corridor</text>
+                </g>
+              </svg>
+              <div class="map-sheen" aria-hidden="true"></div>
+            </div>
+
+            <div class="map-foot">
+              <div class="map-foot-left">
+                <div class="mini"><div class="mini-k">Coverage</div><div class="mini-v">Phoenix • Durban • Surrounds</div></div>
+                <div class="mini"><div class="mini-k">Dispatch</div><div class="mini-v">24/7 • Storm-ready</div></div>
+              </div>
+              <a class="btn btn--amber magnetic" href="#request">Request Assistance</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="trust" class="trust">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <h2 class="h2">Trusted under pressure.</h2>
+            <p class="muted">Glassmorphism panels, real-world calm — the experience is designed to reduce stress.</p>
+          </div>
+
+          <div class="trust-grid" data-reveal>
+            <article class="quote" data-glass>
+              <p>“They arrived fast in the rain, handled the car carefully, and kept me updated the entire time.”</p>
+              <div class="quote-foot"><span class="q-name">Verified Customer</span><span class="q-role">Phoenix, Durban</span></div>
+            </article>
+            <article class="quote" data-glass>
+              <p>“Professional and calm. The pickup was smooth and the drop-off was exactly where I needed it.”</p>
+              <div class="quote-foot"><span class="q-name">Verified Customer</span><span class="q-role">Durban North</span></div>
+            </article>
+            <article class="quote quote--hot" data-glass>
+              <p>“Accident recovery done safely and quickly. They made a stressful situation feel handled.”</p>
+              <div class="quote-foot"><span class="q-name">Verified Customer</span><span class="q-role">N2 Route</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="request" class="cta" aria-label="Request immediate assistance">
+        <div class="wrap cta-inner" data-reveal>
+          <div class="cta-copy">
+            <h2 class="h2">Need a tow <span class="accent">right now</span>?</h2>
+            <p class="lead">Call for immediate dispatch or message on WhatsApp. We respond 24/7 across Durban and surrounding areas.</p>
+            <div class="cta-actions">
+              <a class="btn btn--amber btn--lg magnetic" href="tel:0629697003">Call 062 969 7003 <span class="btn-glow" aria-hidden="true"></span></a>
+              <a class="btn btn--ghost btn--lg magnetic" href="https://wa.me/27629697003?text=Hi%20Angels%20Towing%20and%20Recovery%2C%20I%20need%20immediate%20assistance.%20My%20location%20is%3A%20" target="_blank" rel="noopener noreferrer">WhatsApp Dispatch <span class="btn-glow" aria-hidden="true"></span></a>
+            </div>
+            <div class="cta-details" data-glass>
+              <div class="detail"><div class="d-k">Address</div><div class="d-v">48 Rainpath Pl, Rainham, Phoenix, Durban</div></div>
+              <div class="detail"><div class="d-k">Services</div><div class="d-v">Accident Recovery • Breakdown Towing • Flatbed Towing • Vehicle Recovery • Long Distance Towing • Roadside Assistance</div></div>
+            </div>
+          </div>
+
+          <div class="cta-panel" data-glass aria-label="Emergency panel">
+            <div class="cta-panel-top">
+              <div class="panel-title">EMERGENCY READY</div>
+              <div class="panel-sig"><span class="sig-dot"></span> Secured Dispatch</div>
+            </div>
+            <div class="panel-body">
+              <div class="panel-row"><span class="k">Mode</span><span class="v">Rapid Response</span></div>
+              <div class="panel-row"><span class="k">Coverage</span><span class="v">Durban &amp; Surrounds</span></div>
+              <div class="panel-row"><span class="k">Protocol</span><span class="v">Safety • Control • Speed</span></div>
+              <div class="panel-row"><span class="k">Priority</span><span class="v">You</span></div>
+              <div class="panel-sweep" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <div class="wrap footer-inner">
+            <div class="foot-left">
+              <div class="foot-brand">Angels Towing &amp; Recovery</div>
+              <div class="foot-muted">24/7 towing and roadside assistance • Phoenix, Durban</div>
+            </div>
+            <div class="foot-right">
+              <a href="tel:0629697003">062 969 7003</a>
+              <span class="sep">•</span>
+              <a href="https://wa.me/27629697003?text=Hi%20Angels%20Towing%20and%20Recovery%2C%20I%20need%20assistance." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <div class="sticky-actions" aria-label="Sticky emergency actions">
+      <a class="sticky-btn sticky-btn--call magnetic" href="tel:0629697003" aria-label="Call now"><span aria-hidden="true">Call</span></a>
+      <a class="sticky-btn sticky-btn--wa magnetic" href="https://wa.me/27629697003?text=Hi%20Angels%20Towing%20and%20Recovery%2C%20I%20need%20immediate%20assistance.%20My%20location%20is%3A%20" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp now"><span aria-hidden="true">WhatsApp</span></a>
+    </div>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <script>
+      /* Angels Towing & Recovery — cinematic motion layer (vanilla JS)
+         Enhancement-only: content remains readable without JS/GSAP/Lenis. */
+      (function () {
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const hasTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+        let lenis = null;
+
+        function initLenis() {
+          if (reduceMotion) return;
+          if (!window.Lenis) return;
+          try {
+            lenis = new window.Lenis({
+              lerp: 0.09,
+              wheelMultiplier: 0.9,
+              gestureOrientation: "vertical",
+              smoothWheel: true,
+              smoothTouch: false,
+            });
+            function raf(time) {
+              lenis.raf(time);
+              requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+          } catch (e) {
+            lenis = null;
+          }
+        }
+
+        function initMagnetics() {
+          if (reduceMotion || hasTouch) return;
+          const items = Array.from(document.querySelectorAll(".magnetic"));
+          const strength = 0.28;
+          const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+          items.forEach((el) => {
+            let rect = null;
+            let hovering = false;
+            const updateRect = () => (rect = el.getBoundingClientRect());
+            updateRect();
+            window.addEventListener("resize", updateRect, { passive: true });
+
+            el.addEventListener("mouseenter", () => {
+              hovering = true;
+              el.style.transition = "transform 120ms cubic-bezier(.2,.9,.2,1)";
+            });
+            el.addEventListener("mouseleave", () => {
+              hovering = false;
+              el.style.transition = "transform 600ms cubic-bezier(.2,.9,.2,1)";
+              el.style.transform = "translate3d(0,0,0)";
+            });
+            el.addEventListener(
+              "mousemove",
+              (e) => {
+                if (!hovering || !rect) return;
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                const tx = clamp(x * rect.width * strength, -16, 16);
+                const ty = clamp(y * rect.height * strength, -12, 12);
+                el.style.transform = `translate3d(${tx}px,${ty}px,0)`;
+              },
+              { passive: true }
+            );
+          });
+        }
+
+        function initRain() {
+          const canvas = document.getElementById("rain");
+          if (!canvas || reduceMotion) return;
+          const ctx = canvas.getContext("2d", { alpha: true });
+          if (!ctx) return;
+
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          let w = 0, h = 0;
+          const drops = [];
+
+          const baseCount = () => {
+            const area = window.innerWidth * window.innerHeight;
+            const density = area < 420000 ? 0.00009 : 0.00012;
+            return Math.round(area * density);
+          };
+
+          function resize() {
+            w = canvas.clientWidth || window.innerWidth;
+            h = canvas.clientHeight || window.innerHeight;
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const target = baseCount();
+            drops.length = 0;
+            for (let i = 0; i < target; i++) drops.push(spawn(true));
+          }
+
+          function spawn(initial) {
+            const z = Math.random();
+            return {
+              x: Math.random() * w,
+              y: initial ? Math.random() * h : -20 - Math.random() * 80,
+              v: 420 + z * 900,
+              l: 10 + z * 26,
+              a: 0.10 + z * 0.22,
+              w: 0.8 + z * 1.2,
+            };
+          }
+
+          let last = performance.now();
+          function frame(now) {
+            const dt = Math.min(0.033, (now - last) / 1000);
+            last = now;
+            ctx.clearRect(0, 0, w, h);
+            const wind = Math.sin(now / 1200) * 80;
+            for (let i = 0; i < drops.length; i++) {
+              const d = drops[i];
+              d.y += d.v * dt;
+              d.x += wind * dt * 0.14;
+              if (d.y > h + 60 || d.x < -60 || d.x > w + 60) drops[i] = spawn(false);
+              ctx.strokeStyle = `rgba(247,247,247,${d.a})`;
+              ctx.lineWidth = d.w;
+              ctx.beginPath();
+              ctx.moveTo(d.x, d.y);
+              ctx.lineTo(d.x + wind * 0.02, d.y + d.l);
+              ctx.stroke();
+            }
+            requestAnimationFrame(frame);
+          }
+
+          resize();
+          window.addEventListener("resize", resize, { passive: true });
+          requestAnimationFrame(frame);
+        }
+
+        function initGSAP() {
+          if (reduceMotion || !window.gsap) return;
+          const gsap = window.gsap;
+          const ScrollTrigger = window.ScrollTrigger;
+          if (ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+          if (lenis && ScrollTrigger) {
+            lenis.on("scroll", ScrollTrigger.update);
+            gsap.ticker.add((time) => lenis.raf(time * 1000));
+            gsap.ticker.lagSmoothing(0);
+            ScrollTrigger.scrollerProxy(document.body, {
+              scrollTop(value) {
+                if (arguments.length) lenis.scrollTo(value, { immediate: true });
+                return lenis.scroll;
+              },
+              getBoundingClientRect() {
+                return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
+              },
+            });
+          }
+
+          const heroImg = document.querySelector(".hero-media img");
+          const heroGlow = document.querySelector(".hero-glow");
+          const heroGps = document.querySelector(".hero-gps");
+          if (ScrollTrigger && heroImg) {
+            gsap.to(heroImg, { scale: 1.12, yPercent: 6, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.8 } });
+          }
+          if (ScrollTrigger && heroGlow) {
+            gsap.to(heroGlow, { yPercent: -8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.1 } });
+          }
+          if (ScrollTrigger && heroGps) {
+            gsap.to(heroGps, { xPercent: 2, yPercent: -2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.3 } });
+          }
+
+          gsap.utils.toArray("[data-reveal]").forEach((el) => {
+            gsap.fromTo(el, { y: 22, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.1, ease: "power3.out", scrollTrigger: ScrollTrigger ? { trigger: el, start: "top 82%", toggleActions: "play none none reverse" } : undefined });
+          });
+
+          const statNumbers = gsap.utils.toArray("[data-count]");
+          if (ScrollTrigger && statNumbers.length) {
+            statNumbers.forEach((node) => {
+              const end = Number(node.getAttribute("data-count")) || 0;
+              const suffix = node.getAttribute("data-suffix") || "";
+              const prefix = node.getAttribute("data-prefix") || "";
+              const obj = { v: 0 };
+              ScrollTrigger.create({
+                trigger: node,
+                start: "top 88%",
+                once: true,
+                onEnter: () => {
+                  gsap.to(obj, {
+                    v: end,
+                    duration: 1.15,
+                    ease: "power2.out",
+                    onUpdate: () => {
+                      const val = end < 10 ? Math.round(obj.v * 10) / 10 : Math.round(obj.v);
+                      node.innerHTML = `${prefix}${val}${suffix}`;
+                    },
+                  });
+                },
+              });
+            });
+          }
+
+          gsap.utils.toArray(".btn--amber").forEach((btn) => {
+            gsap.to(btn, { boxShadow: "0 18px 70px rgba(255,107,0,.28), 0 0 0 1px rgba(0,0,0,.35) inset", duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
+          });
+
+          const routes = {
+            city: document.querySelector(".route--city"),
+            n2: document.querySelector(".route--n2"),
+            west: document.querySelector(".route--west"),
+          };
+          const routeButtons = Array.from(document.querySelectorAll("[data-route]"));
+
+          function animateRoute(key) {
+            Object.keys(routes).forEach((k) => routes[k] && routes[k].classList.toggle("is-on", k === key));
+            routeButtons.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-route") === key));
+            const path = routes[key];
+            if (!path) return;
+            const len = path.getTotalLength ? path.getTotalLength() : 1200;
+            gsap.set(path, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 });
+            gsap.to(path, { strokeDashoffset: 0, duration: 1.25, ease: "power2.out" });
+            gsap.to(path, { strokeDashoffset: -len, duration: 2.2, ease: "none", repeat: -1 });
+          }
+          routeButtons.forEach((btn) => btn.addEventListener("click", () => animateRoute(btn.getAttribute("data-route"))));
+          animateRoute("city");
+
+          if (ScrollTrigger) {
+            ScrollTrigger.addEventListener("refresh", () => lenis && lenis.resize && lenis.resize());
+            ScrollTrigger.refresh();
+          }
+        }
+
+        function initFallbackReveals() {
+          if (reduceMotion) return;
+          if (window.gsap) return;
+          const els = Array.from(document.querySelectorAll("[data-reveal]"));
+          if (!("IntersectionObserver" in window)) return;
+          els.forEach((el) => {
+            el.style.opacity = "0";
+            el.style.transform = "translate3d(0,18px,0)";
+            el.style.filter = "blur(6px)";
+            el.style.transition = "opacity 700ms cubic-bezier(.2,.9,.2,1), transform 900ms cubic-bezier(.2,.9,.2,1), filter 900ms cubic-bezier(.2,.9,.2,1)";
+          });
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translate3d(0,0,0)";
+                entry.target.style.filter = "blur(0)";
+                io.unobserve(entry.target);
+              });
+            },
+            { threshold: 0.12 }
+          );
+          els.forEach((el) => io.observe(el));
+        }
+
+        initLenis();
+        initMagnetics();
+        initRain();
+        window.addEventListener("load", () => {
+          initFallbackReveals();
+          initGSAP();
+        });
+      })();
+    </script>
+  </body>
+</html>
+
